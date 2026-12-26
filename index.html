@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10121c" />
+    <title>NEXUS DRIFT</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <main id="game" aria-label="Nexus Drift">
+      <div class="shade"></div>
+      <header class="topbar">
+        <div class="wordmark"><span class="slashes" aria-hidden="true"></span> NEXUS<span>DRIFT</span></div>
+        <button class="icon hidden" id="pause-button" type="button" aria-label="Pause race">Ⅱ</button>
+      </header>
+      <section id="hud" class="hidden" aria-label="Race information">
+        <div class="telemetry">
+          <div><span id="lap-label">LAP</span><strong id="lap">1 / 2</strong></div>
+          <div><span>RACE TIME</span><strong id="race-time">00:00.000</strong></div>
+          <div id="position-box" class="hidden"><span>POSITION</span><strong id="position">1 / 4</strong></div>
+        </div>
+        <div class="drift"><span>DRIFT SCORE</span><strong id="score">0</strong><div id="chain">+0 &nbsp; ×1</div></div>
+        <div class="speed"><div><strong id="speed">000</strong> <span>KM/H</span></div><progress id="speed-bar" max="144" value="0" aria-label="Speed"></progress></div>
+        <div class="driving-mode" id="driving-mode"></div>
+        <canvas class="race-map" id="race-map" width="192" height="108" aria-label="Live circuit map"></canvas>
+      </section>
+      <div id="countdown" class="countdown hidden" aria-live="polite"></div>
+      <div id="notice" class="notice hidden" role="status"></div>
+      <aside id="preview" class="preview hidden" aria-label="Mirrored steering preview">
+        <video id="video" autoplay muted playsinline></video>
+        <canvas id="hands" width="320" height="240"></canvas>
+        <div class="preview-label"><span id="pedal-state">STEERING</span> <span id="steering-angle">0°</span></div>
+        <div class="steer-track"><i id="steer-dot"></i></div>
+        <progress id="gesture-meter" class="hidden" max="1" value="0" aria-label="Gesture hold"></progress>
+      </aside>
+      <section id="home" class="screen home">
+        <div class="home-content">
+          <div class="eyebrow">ARCADE DRIFT RACER</div>
+          <h1>NEXUS <em>DRIFT</em></h1>
+          <div class="home-actions">
+            <button class="primary play" data-action="career">Career <b aria-hidden="true">↗</b></button>
+            <button class="menu" data-action="play">Quick race <span aria-hidden="true">›</span></button>
+            <button class="menu" data-action="controls">Controls <span aria-hidden="true">›</span></button>
+            <button class="menu" data-action="settings">Settings <span aria-hidden="true">›</span></button>
+          </div>
+        </div>
+        <div class="circuit">
+          <canvas id="map" width="192" height="108" aria-label="Circuit map"></canvas>
+          <div><span>ROUTE</span><strong id="circuit-name">Afterdark</strong><small><span id="event-format">2 LAPS</span> <i></i> <span id="distance"></span> KM</small></div>
+        </div>
+        <div class="personal" id="personal"></div>
+      </section>
+      <section id="panel" class="screen dialog hidden" aria-labelledby="panel-title">
+        <div class="sheet">
+          <div class="eyebrow" id="panel-label"></div>
+          <h2 id="panel-title"></h2>
+          <div id="panel-body"></div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
